@@ -12,6 +12,7 @@ export class TaskRepository {
   }
   search(criteria: TaskCriteria): Task[] {
     return [...this.tasks.values()]
+      .filter((t) => t.status === "TODO")
       .filter((t) => !criteria.projectId || t.projectId === criteria.projectId)
       .filter(
         (t) =>
